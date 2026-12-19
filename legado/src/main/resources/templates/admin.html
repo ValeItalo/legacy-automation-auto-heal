@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SIGER v1.4 — Administração de Layout (Demo)</title>
+    <link rel="stylesheet" th:href="@{/css/legado.css}">
+</head>
+<body>
+<div class="topbar">
+    <h1>SIGER v1.4 — Painel de Administração (Simulador de Quebra de Layout)</h1>
+</div>
+<div class="navbar">
+    <a th:href="@{/equipamentos}">Equipamentos</a>
+    <a th:href="@{/equipamentos/novo}">Novo Equipamento</a>
+    <a th:href="@{/admin}">Administração (Demo)</a>
+</div>
+
+<div class="container">
+    <h2>Controle de Versão do Layout</h2>
+    <p>
+        Estado atual do formulário de cadastro:
+        <span id="layout-status" th:if="${broken}" class="badge-broken">QUEBRADO</span>
+        <span id="layout-status" th:unless="${broken}" class="badge-normal">NORMAL</span>
+    </p>
+    <p>
+        Use os controles abaixo durante a demonstração para simular uma alteração inesperada no HTML do sistema legado
+        (mudança de IDs, names, texto do botão e ordem dos campos).
+    </p>
+
+    <div style="display:flex; gap:12px; margin-top:14px;">
+        <form method="post" th:action="@{/admin/quebrar}">
+            <button type="submit" id="btn-quebrar-layout" class="btn-danger">Quebrar layout</button>
+        </form>
+        <form method="post" th:action="@{/admin/restaurar}">
+            <button type="submit" id="btn-restaurar-layout" class="btn-success">Restaurar layout</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

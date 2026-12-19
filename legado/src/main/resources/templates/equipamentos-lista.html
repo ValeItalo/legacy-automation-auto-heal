@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SIGER v1.4 — Equipamentos Cadastrados</title>
+    <link rel="stylesheet" th:href="@{/css/legado.css}">
+</head>
+<body>
+<div class="topbar">
+    <h1>SIGER v1.4 — Sistema Integrado de Gestão de Equipamentos de Rede</h1>
+</div>
+<div class="navbar">
+    <a th:href="@{/equipamentos}">Equipamentos</a>
+    <a id="link-novo-equipamento" th:href="@{/equipamentos/novo}">Novo Equipamento</a>
+    <a th:href="@{/admin}">Administração (Demo)</a>
+    <a th:href="@{/logout}">Sair</a>
+</div>
+
+<div class="container">
+    <h2>
+        Equipamentos Cadastrados
+        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT QUEBRADO</span>
+        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT NORMAL</span>
+    </h2>
+
+    <div id="msg-sucesso" class="alert-success" th:if="${sucesso}">
+        Equipamento cadastrado com sucesso.
+    </div>
+
+    <div>
+        <a class="btn-link" th:href="@{/equipamentos/novo}">+ Novo Equipamento</a>
+    </div>
+
+    <table id="tabela-equipamentos" class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Hostname</th>
+            <th>Endereço IP</th>
+            <th>Modelo</th>
+            <th>Localização</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${equipamentos.empty}">
+            <td colspan="6" style="text-align:center;">Nenhum equipamento cadastrado.</td>
+        </tr>
+        <tr th:each="item : ${equipamentos.content}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.hostname}"></td>
+            <td th:text="${item.ip}"></td>
+            <td th:text="${item.modelo}"></td>
+            <td th:text="${item.localizacao}"></td>
+            <td th:text="${item.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <span>
+            Página <strong th:text="${equipamentos.number + 1}">1</strong>
+            de <strong th:text="${equipamentos.totalPages == 0 ? 1 : equipamentos.totalPages}">1</strong>
+            (Total: <strong th:text="${equipamentos.totalElements}">0</strong>)
+        </span>
+        <div>
+            <a id="btn-anterior"
+               class="btn-link"
+               th:if="${equipamentos.hasPrevious()}"
+               th:href="@{/equipamentos(page=${equipamentos.number - 1})}">&laquo; Anterior</a>
+            <a id="btn-proxima-pagina"
+               class="btn-link"
+               th:if="${equipamentos.hasNext()}"
+               th:href="@{/equipamentos(page=${equipamentos.number + 1})}">Próxima &raquo;</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
