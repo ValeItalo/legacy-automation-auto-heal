@@ -2,25 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>SIGER v1.4 — Cadastrar Equipamento</title>
+    <title>GECAD v1.4 — Novo Equipamento</title>
     <link rel="stylesheet" th:href="@{/css/legado.css}">
 </head>
 <body>
 <div class="topbar">
-    <h1>SIGER v1.4 — Sistema Integrado de Gestão de Equipamentos de Rede</h1>
+    <h1>GECAD v1.4 — Gestão de Cadastro de Equipamentos</h1>
+    <span class="system-tag">Sistema operacional</span>
 </div>
 <div class="navbar">
     <a th:href="@{/equipamentos}">Equipamentos</a>
     <a th:href="@{/equipamentos/novo}">Novo Equipamento</a>
-    <a th:href="@{/admin}">Administração (Demo)</a>
+    <a th:href="@{/admin}">Administração</a>
     <a th:href="@{/logout}">Sair</a>
 </div>
 
 <div class="container">
     <h2>
         Cadastro de Equipamento de Rede
-        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT ALTERADO (QUEBRADO)</span>
-        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT NORMAL</span>
+        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT: QUEBRADO</span>
+        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT: NORMAL</span>
     </h2>
 
     <div id="msg-erro" class="alert-error" th:if="${erro}" th:text="${erro}"></div>
@@ -65,7 +66,7 @@
         </table>
     </form>
 
-    <!-- BROKEN LAYOUT (IDs, names, button text, and field order changed) -->
+    <!-- ALTERED LAYOUT (IDs, names, button text, and field order changed) -->
     <form th:if="${broken}" method="post" th:action="@{/equipamentos}" id="form-cadastro-v2">
         <table class="form-table">
             <tr>
@@ -105,5 +106,7 @@
         </table>
     </form>
 </div>
+
+<div class="footer">GECAD v1.4 · Ambiente de Homologação · Intranet Corporativa</div>
 </body>
 </html>
