@@ -133,4 +133,39 @@ class HealServiceTest {
         verify(healEventRepository).save(captor.capture());
         assertThat(captor.getValue().getOutcome()).isEqualTo(HealOutcome.REJECTED);
     }
+
+    @Test
+    void shouldStoreCommitHashAndBranchWhenGitPatchHookSucceeds() {
+        AutomationStep step = new AutomationStep("Salvar", "Click save", "form.submit", StepAction.CLICK, null);
+        when(llmProvider.suggestSelector(any(), any(), any()))
+                .thenReturn(new HealSuggestion("#btn-gravar", 0.94, "Button changed"));
+        when(selectorValidator.isValidUniqueVisible(page, "#btn-gravar")).thenReturn(true);
+        SelectorPatchHook hook = (k, o, n, p, c, r) ->
+                Optional.of(new PatchResult("deadbeef1234", "autoheal/form-submit-2026", "https://github.com/o/r/pull/1"));
+        when(patchHookProvider.getIfAvailable()).thenReturn(hook);
+
+        Optional<String> healed = healService.tryHeal(20L, page, step, "#btn-salvar", 1);
+
+        assertThat(healed).contains("#btn-gravar");
+        ArgumentCaptor<HealEvent> captor = ArgumentCaptor.forClass(HealEvent.class);
+        verify(healEventRepository).save(captor.capture());
+        assertThat(captor.getValue().getCommitHash()).isEqualTo("deadbeef1234");
+        assertThat(captor.getValue().getBranchName()).isEqualTo("autoheal/form-submit-2026");
+        assertThat(captor.getValue().getPrUrl()).isEqualTo("https://github.com/o/r/pull/1");
+    }
+
+    @Test
+    void shouldRejectAndRecordEventWhenProviderThrows() {
+        AutomationStep step = new AutomationStep("Salvar", "Click save", "form.submit", StepAction.CLICK, null);
+        when(llmProvider.suggestSelector(any(), any(), any()))
+                .thenThrow(new IllegalStateException("API timeout"));
+
+        Optional<String> healed = healService.tryHeal(21L, page, step, "#btn-salvar", 1);
+
+        assertThat(healed).isEmpty();
+        ArgumentCaptor<HealEvent> captor = ArgumentCaptor.forClass(HealEvent.class);
+        verify(healEventRepository).save(captor.capture());
+        assertThat(captor.getValue().getOutcome()).isEqualTo(HealOutcome.REJECTED);
+        assertThat(captor.getValue().getReasoning()).contains("API timeout");
+    }
 }
