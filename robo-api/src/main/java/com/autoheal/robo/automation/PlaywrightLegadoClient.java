@@ -17,7 +17,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Component
@@ -71,11 +73,15 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
                 "Iniciando navegador Playwright (headless=" + headless + ") contra " + legadoBaseUrl);
 
         BrowserType.LaunchOptions launchOptions = new BrowserType.LaunchOptions().setHeadless(headless);
+        Playwright.CreateOptions createOptions = new Playwright.CreateOptions();
         if (!playwrightChannel.isBlank()) {
             launchOptions.setChannel(playwrightChannel);
+            Map<String, String> env = new HashMap<>(System.getenv());
+            env.put("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1");
+            createOptions.setEnv(env);
         }
 
-        try (Playwright playwright = Playwright.create();
+        try (Playwright playwright = Playwright.create(createOptions);
              Browser browser = playwright.chromium().launch(launchOptions);
              BrowserContext context = browser.newContext();
              Page page = context.newPage()) {
