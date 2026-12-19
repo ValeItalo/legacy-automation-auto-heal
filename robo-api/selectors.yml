@@ -1,0 +1,12 @@
+selectors:
+  login.username: "#username"
+  login.password: "#password"
+  login.submit: "#btn-login"
+  form.hostname: "#hostname"
+  form.ip: "#ip"
+  form.modelo: "#modelo"
+  form.localizacao: "#localizacao"
+  form.status: "#status"
+  form.submit: "#btn-salvar"
+  table.rows: "#tabela-equipamentos tbody tr"
+  table.nextPage: "#btn-proxima-pagina"
