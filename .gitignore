@@ -1,0 +1,32 @@
+# Java / Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+
+# Databases & local data
+data/
+*.mv.db
+*.trace.db
+
+# Environment & secrets
+.env
+.env.local
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
