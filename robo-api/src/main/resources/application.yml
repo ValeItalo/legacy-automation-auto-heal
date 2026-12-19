@@ -29,6 +29,7 @@ legado:
   password: ${LEGADO_PASSWORD:admin123}
   step-timeout-ms: ${LEGADO_STEP_TIMEOUT_MS:3000}
   headless: ${PLAYWRIGHT_HEADLESS:true}
+  playwright-channel: ${PLAYWRIGHT_CHANNEL:}
 
 autoheal:
   enabled: ${AUTOHEAL_ENABLED:true}
