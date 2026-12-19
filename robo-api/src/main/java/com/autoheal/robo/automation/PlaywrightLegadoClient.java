@@ -32,6 +32,7 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
     private final String legadoPassword;
     private final double stepTimeoutMs;
     private final boolean headless;
+    private final String playwrightChannel;
     private final int maxHealAttempts;
 
     public PlaywrightLegadoClient(
@@ -44,6 +45,7 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
             @Value("${legado.password:admin123}") String legadoPassword,
             @Value("${legado.step-timeout-ms:3000}") double stepTimeoutMs,
             @Value("${legado.headless:true}") boolean headless,
+            @Value("${legado.playwright-channel:}") String playwrightChannel,
             @Value("${autoheal.max-attempts:2}") int maxHealAttempts) {
         this.selectorRegistry = selectorRegistry;
         this.logStreamService = logStreamService;
@@ -56,6 +58,7 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
         this.legadoPassword = legadoPassword;
         this.stepTimeoutMs = stepTimeoutMs;
         this.headless = headless;
+        this.playwrightChannel = playwrightChannel != null ? playwrightChannel.trim() : "";
         this.maxHealAttempts = maxHealAttempts;
     }
 
@@ -67,8 +70,13 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
         logStreamService.log(runId, LogLevel.INFO,
                 "Iniciando navegador Playwright (headless=" + headless + ") contra " + legadoBaseUrl);
 
+        BrowserType.LaunchOptions launchOptions = new BrowserType.LaunchOptions().setHeadless(headless);
+        if (!playwrightChannel.isBlank()) {
+            launchOptions.setChannel(playwrightChannel);
+        }
+
         try (Playwright playwright = Playwright.create();
-             Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(headless));
+             Browser browser = playwright.chromium().launch(launchOptions);
              BrowserContext context = browser.newContext();
              Page page = context.newPage()) {
 
