@@ -86,7 +86,8 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
              BrowserContext context = browser.newContext();
              Page page = context.newPage()) {
 
-            page.setDefaultTimeout(stepTimeoutMs);
+            page.setDefaultTimeout(Math.max(stepTimeoutMs, 15000));
+            page.setDefaultNavigationTimeout(15000);
 
             // 1. Login
             healed |= login(runId, page);
@@ -157,9 +158,12 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
         while (true) {
             logStreamService.log(runId, LogLevel.INFO,
                     "Executando passo [" + step.name() + "] usando seletor '" + selector + "' (" + step.selectorKey() + ")");
+            Locator locator;
             try {
-                performAction(page, selector, step);
-                return healedInStep;
+                locator = page.locator(selector);
+                locator.waitFor(new Locator.WaitForOptions()
+                        .setState(WaitForSelectorState.VISIBLE)
+                        .setTimeout(stepTimeoutMs));
             } catch (PlaywrightException ex) {
                 logStreamService.log(runId, LogLevel.WARN,
                         "Falha no passo [" + step.name() + "] com seletor '" + selector + "': " + summarizePlaywrightError(ex));
@@ -185,20 +189,19 @@ public class PlaywrightLegadoClient implements LegadoAutomationClient {
                 } else if (healAttempt >= maxHealAttempts) {
                     throw new SelectorNotFoundException(step.selectorKey(), selector, step.name(), step.goal(), ex);
                 }
+                continue;
             }
+
+            performAction(locator, step);
+            return healedInStep;
         }
     }
 
-    private void performAction(Page page, String selector, AutomationStep step) {
-        Locator locator = page.locator(selector);
-        locator.waitFor(new Locator.WaitForOptions()
-                .setState(WaitForSelectorState.VISIBLE)
-                .setTimeout(stepTimeoutMs));
-
+    private void performAction(Locator locator, AutomationStep step) {
         switch (step.action()) {
             case FILL -> locator.fill(step.value());
             case SELECT -> locator.selectOption(step.value());
-            case CLICK -> locator.click();
+            case CLICK -> locator.click(new Locator.ClickOptions().setTimeout(15000));
         }
     }
 
