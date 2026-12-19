@@ -31,7 +31,7 @@ legado:
   headless: ${PLAYWRIGHT_HEADLESS:true}
 
 autoheal:
-  enabled: ${AUTOHEAL_ENABLED:false}
+  enabled: ${AUTOHEAL_ENABLED:true}
   selectors-path: ${SELECTORS_PATH:selectors.yml}
   min-confidence: ${AUTOHEAL_MIN_CONFIDENCE:0.7}
   max-attempts: ${AUTOHEAL_MAX_ATTEMPTS:2}
