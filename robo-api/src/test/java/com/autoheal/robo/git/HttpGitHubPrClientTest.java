@@ -33,7 +33,7 @@ class HttpGitHubPrClientTest {
         when(httpResponse.body()).thenReturn("{\"html_url\": \"https://github.com/org/repo/pull/99\"}");
         when(httpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(httpResponse);
 
-        HttpGitHubPrClient client = new HttpGitHubPrClient(httpClient, objectMapper, "ghp_test", "org/repo");
+        HttpGitHubPrClient client = new HttpGitHubPrClient(httpClient, objectMapper, "fake-token", "org/repo");
 
         String url = client.createPullRequest("autoheal/form-hostname-123", "dev", "fix(selector): ...", "body");
 
@@ -42,7 +42,7 @@ class HttpGitHubPrClientTest {
 
     @Test
     void shouldRefuseProtectedBranchesOrMissingToken() {
-        HttpGitHubPrClient client = new HttpGitHubPrClient(httpClient, objectMapper, "ghp_test", "org/repo");
+        HttpGitHubPrClient client = new HttpGitHubPrClient(httpClient, objectMapper, "fake-token", "org/repo");
         assertThatThrownBy(() -> client.createPullRequest("main", "dev", "t", "b"))
                 .isInstanceOf(IllegalArgumentException.class);
 
