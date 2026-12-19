@@ -2,22 +2,31 @@ body {
     font-family: Tahoma, Verdana, Arial, sans-serif;
     font-size: 13px;
     background-color: #d4d0c8;
-    color: #111111;
+    color: #1a1a1a;
     margin: 0;
     padding: 0;
 }
 
 .topbar {
-    background-color: #003366;
+    background-color: #0b2e59;
     color: #ffffff;
     padding: 10px 18px;
-    border-bottom: 3px solid #999999;
+    border-bottom: 3px solid #8a95a5;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
 }
 
 .topbar h1 {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
+    letter-spacing: 0.02em;
+}
+
+.topbar .system-tag {
+    font-size: 11px;
+    color: #cbd5e1;
 }
 
 .navbar {
@@ -27,7 +36,7 @@ body {
 }
 
 .navbar a {
-    color: #003366;
+    color: #0b2e59;
     text-decoration: none;
     font-weight: bold;
     margin-right: 16px;
@@ -46,16 +55,24 @@ body {
 }
 
 .login-box {
-    max-width: 380px;
+    max-width: 390px;
     margin: 60px auto;
+}
+
+.footer {
+    max-width: 920px;
+    margin: 10px auto 24px;
+    text-align: center;
+    font-size: 11px;
+    color: #555555;
 }
 
 h2 {
     margin-top: 0;
     font-size: 15px;
-    color: #003366;
+    color: #0b2e59;
     border-bottom: 1px solid #808080;
-    padding-bottom: 4px;
+    padding-bottom: 5px;
 }
 
 table.form-table {
@@ -69,7 +86,7 @@ table.form-table td {
 }
 
 table.form-table td.label-col {
-    width: 180px;
+    width: 190px;
     font-weight: bold;
 }
 
@@ -91,7 +108,7 @@ button,
     padding: 5px 14px;
     background-color: #d4d0c8;
     border: 2px outset #ffffff;
-    color: #000000;
+    color: #111111;
     cursor: pointer;
     text-decoration: none;
     display: inline-block;
@@ -102,14 +119,16 @@ button:active {
 }
 
 .btn-danger {
-    background-color: #cc3333;
+    background-color: #b91c1c;
+    border-color: #ef4444;
     color: #ffffff;
     font-weight: bold;
 }
 
-.btn-success {
-    background-color: #2e7d32;
-    color: #ffffff;
+.btn-secondary {
+    background-color: #e2e0d8;
+    border: 2px outset #ffffff;
+    color: #1f2937;
     font-weight: bold;
 }
 
@@ -128,7 +147,7 @@ table.data-table td {
 }
 
 table.data-table th {
-    background-color: #003366;
+    background-color: #0b2e59;
     color: #ffffff;
 }
 
@@ -158,14 +177,25 @@ table.data-table tr:nth-child(even) {
     background-color: #2e7d32;
     color: #ffffff;
     padding: 2px 8px;
+    font-size: 11px;
     font-weight: bold;
+    letter-spacing: 0.04em;
 }
 
 .badge-broken {
-    background-color: #cc3333;
+    background-color: #b91c1c;
     color: #ffffff;
     padding: 2px 8px;
+    font-size: 11px;
     font-weight: bold;
+    letter-spacing: 0.04em;
+}
+
+.status-panel {
+    background-color: #ffffff;
+    border: 1px solid #a0a0a0;
+    padding: 12px 14px;
+    margin: 12px 0 16px;
 }
 
 .pagination {

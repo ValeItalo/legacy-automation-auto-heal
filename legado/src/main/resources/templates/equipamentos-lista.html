@@ -2,25 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>SIGER v1.4 — Equipamentos Cadastrados</title>
+    <title>GECAD v1.4 — Equipamentos Cadastrados</title>
     <link rel="stylesheet" th:href="@{/css/legado.css}">
 </head>
 <body>
 <div class="topbar">
-    <h1>SIGER v1.4 — Sistema Integrado de Gestão de Equipamentos de Rede</h1>
+    <h1>GECAD v1.4 — Gestão de Cadastro de Equipamentos</h1>
+    <span class="system-tag">Sistema operacional</span>
 </div>
 <div class="navbar">
     <a th:href="@{/equipamentos}">Equipamentos</a>
     <a id="link-novo-equipamento" th:href="@{/equipamentos/novo}">Novo Equipamento</a>
-    <a th:href="@{/admin}">Administração (Demo)</a>
+    <a th:href="@{/admin}">Administração</a>
     <a th:href="@{/logout}">Sair</a>
 </div>
 
 <div class="container">
     <h2>
         Equipamentos Cadastrados
-        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT QUEBRADO</span>
-        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT NORMAL</span>
+        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT: QUEBRADO</span>
+        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT: NORMAL</span>
     </h2>
 
     <div id="msg-sucesso" class="alert-success" th:if="${sucesso}">
@@ -75,5 +76,7 @@
         </div>
     </div>
 </div>
+
+<div class="footer">GECAD v1.4 · Ambiente de Homologação · Intranet Corporativa</div>
 </body>
 </html>
