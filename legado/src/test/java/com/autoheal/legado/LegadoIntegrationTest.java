@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -79,6 +80,21 @@ class LegadoIntegrationTest {
         mockMvc.perform(post("/admin/restaurar").accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.broken").value(false));
+    }
+
+    @Test
+    void shouldRenderGecadCorporateBrandingWithoutDemoLabels() throws Exception {
+        mockMvc.perform(get("/admin"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("GECAD v1.4")))
+                .andExpect(content().string(containsString("Painel de Administração")))
+                .andExpect(content().string(containsString("Gerencie a estrutura do formulário de cadastro de equipamentos.")))
+                .andExpect(content().string(not(containsString("(Demo)"))));
+
+        mockMvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("GECAD v1.4")))
+                .andExpect(content().string(not(containsString("SIGER"))));
     }
 
     @Test
