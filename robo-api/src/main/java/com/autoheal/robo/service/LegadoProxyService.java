@@ -20,12 +20,19 @@ public class LegadoProxyService {
     private final ObjectMapper objectMapper;
     private final String legadoBaseUrl;
 
+    @org.springframework.beans.factory.annotation.Autowired
     public LegadoProxyService(
             ObjectMapper objectMapper,
             @Value("${legado.base-url:http://localhost:8081}") String legadoBaseUrl) {
-        this.httpClient = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5))
-                .build();
+        this(
+                HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(),
+                objectMapper,
+                legadoBaseUrl
+        );
+    }
+
+    LegadoProxyService(HttpClient httpClient, ObjectMapper objectMapper, String legadoBaseUrl) {
+        this.httpClient = httpClient;
         this.objectMapper = objectMapper;
         this.legadoBaseUrl = legadoBaseUrl.endsWith("/")
                 ? legadoBaseUrl.substring(0, legadoBaseUrl.length() - 1)
