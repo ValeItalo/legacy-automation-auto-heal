@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SIGER v1.4 — Cadastrar Equipamento</title>
+    <link rel="stylesheet" th:href="@{/css/legado.css}">
+</head>
+<body>
+<div class="topbar">
+    <h1>SIGER v1.4 — Sistema Integrado de Gestão de Equipamentos de Rede</h1>
+</div>
+<div class="navbar">
+    <a th:href="@{/equipamentos}">Equipamentos</a>
+    <a th:href="@{/equipamentos/novo}">Novo Equipamento</a>
+    <a th:href="@{/admin}">Administração (Demo)</a>
+    <a th:href="@{/logout}">Sair</a>
+</div>
+
+<div class="container">
+    <h2>
+        Cadastro de Equipamento de Rede
+        <span th:if="${broken}" class="badge-broken" style="float:right;">LAYOUT ALTERADO (QUEBRADO)</span>
+        <span th:unless="${broken}" class="badge-normal" style="float:right;">LAYOUT NORMAL</span>
+    </h2>
+
+    <div id="msg-erro" class="alert-error" th:if="${erro}" th:text="${erro}"></div>
+
+    <!-- NORMAL LAYOUT -->
+    <form th:unless="${broken}" method="post" th:action="@{/equipamentos}" id="form-equipamento">
+        <table class="form-table">
+            <tr>
+                <td class="label-col"><label for="hostname">Hostname:</label></td>
+                <td><input type="text" id="hostname" name="hostname" th:value="${hostnameVal}" placeholder="ex: sw-core-01"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="ip">Endereço IP:</label></td>
+                <td><input type="text" id="ip" name="ip" th:value="${ipVal}" placeholder="ex: 10.0.0.1"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="modelo">Modelo:</label></td>
+                <td><input type="text" id="modelo" name="modelo" th:value="${modeloVal}" placeholder="ex: Cisco Catalyst 9300"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="localizacao">Localização:</label></td>
+                <td><input type="text" id="localizacao" name="localizacao" th:value="${localizacaoVal}" placeholder="ex: DC-SP-Rack04"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="status">Status:</label></td>
+                <td>
+                    <select id="status" name="status">
+                        <option th:each="st : ${statuses}"
+                                th:value="${st.name()}"
+                                th:text="${st.name()}"
+                                th:selected="${statusVal == st.name()}"></option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit" id="btn-salvar">Salvar</button>
+                    <a class="btn-link" th:href="@{/equipamentos}">Cancelar</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <!-- BROKEN LAYOUT (IDs, names, button text, and field order changed) -->
+    <form th:if="${broken}" method="post" th:action="@{/equipamentos}" id="form-cadastro-v2">
+        <table class="form-table">
+            <tr>
+                <td class="label-col"><label for="campo_local_eq">Localização Física:</label></td>
+                <td><input type="text" id="campo_local_eq" name="campo_local_eq" th:value="${localizacaoVal}" placeholder="ex: DC-SP-Rack04"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="campo_ip_rede">Endereço IP (IPv4):</label></td>
+                <td><input type="text" id="campo_ip_rede" name="campo_ip_rede" th:value="${ipVal}" placeholder="ex: 10.0.0.1"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="campo_modelo_eq">Modelo do Equipamento:</label></td>
+                <td><input type="text" id="campo_modelo_eq" name="campo_modelo_eq" th:value="${modeloVal}" placeholder="ex: Cisco Catalyst 9300"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="campo_host_02">Hostname do Ativo:</label></td>
+                <td><input type="text" id="campo_host_02" name="campo_host_02" th:value="${hostnameVal}" placeholder="ex: sw-core-01"></td>
+            </tr>
+            <tr>
+                <td class="label-col"><label for="campo_status_eq">Situação Operacional:</label></td>
+                <td>
+                    <select id="campo_status_eq" name="campo_status_eq">
+                        <option th:each="st : ${statuses}"
+                                th:value="${st.name()}"
+                                th:text="${st.name()}"
+                                th:selected="${statusVal == st.name()}"></option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit" id="btn-gravar">Gravar equipamento</button>
+                    <a class="btn-link" th:href="@{/equipamentos}">Voltar</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+</body>
+</html>
