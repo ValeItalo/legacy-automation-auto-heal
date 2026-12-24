@@ -63,7 +63,7 @@ flowchart LR
 /legado        # Sistema legado simulado (Spring Boot 3 + Thymeleaf + H2)
 /robo-api      # Backend: automação Playwright + API REST + JWT + SSE + Auto-Heal + GitPatchService
 /painel        # Frontend Angular (standalone components, RxJS, SSE)
-/docs          # Documentação e roteiro do vídeo de demonstração
+/docs          # Documentação do projeto
 docker-compose.yml
 .env.example
 ```

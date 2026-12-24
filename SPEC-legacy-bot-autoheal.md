@@ -11,7 +11,7 @@
 
 Robô de automação de sistemas legados **sem API** (Java + Playwright) que cadastra equipamentos de rede preenchendo formulários web. Quando o layout do legado muda e o seletor quebra, um agente de IA lê a página, diagnostica a mudança, sugere o novo seletor e, na fase final, propõe a correção no código (commit em branch).
 
-Uso: projeto de portfólio + vídeo de demonstração (YouTube). Deve ser simples de rodar (`docker compose up`) e visualmente claro.
+Uso: projeto de portfólio e demonstração técnica. Deve ser simples de rodar (`docker compose up`) e visualmente claro.
 
 ## 2. Stack
 
@@ -30,7 +30,7 @@ Uso: projeto de portfólio + vídeo de demonstração (YouTube). Deve ser simple
 /legado        # sistema legado simulado (Spring Boot + Thymeleaf)
 /robo-api      # backend: robô Playwright + API REST + auto-heal
 /painel        # frontend Angular
-/docs          # README, diagramas, roteiro do vídeo
+/docs          # README e diagramas
 docker-compose.yml
 ```
 
@@ -190,13 +190,6 @@ Regras:
 ## 9. Entregáveis de documentação (`/docs`)
 
 - `README.md` (título: **Legacy Automation Auto-Heal**, com a descrição acima como subtítulo) com: o problema, diagrama da arquitetura (Mermaid), como rodar, variáveis de ambiente, decisões técnicas (por que Playwright, por que IA só como plano B, por que validar antes de aplicar)
-- `ROTEIRO-VIDEO.md` com o passo a passo da demo:
-  1. Rodar o robô com o legado normal → sucesso
-  2. Clicar em **Quebrar legado**
-  3. Rodar de novo → seletor falha
-  4. IA lê a página, diagnostica, corrige → `HEALED`
-  5. Mostrar o `HealEvent` e o commit na branch `autoheal/...`
-  6. Trocar o provedor (Gemini ↔ Ollama) e repetir
 
 ## 10. Não fazer
 
